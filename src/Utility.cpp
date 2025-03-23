@@ -65,7 +65,9 @@ chrono::hours Utility::getHours(string &time)
 
 uint32_t Utility::getNetwork(uint32_t ip, uint32_t prefix)
 {
-    return ip & (0xFFFFFFFF << (32 - prefix));
+    auto maskLambda = [](uint32_t prefix)
+    { return 0xFFFFFFFF << (32 - prefix); };
+    return ip & maskLambda(prefix);
 }
 
 uint32_t Utility::strToIP(string &ip)

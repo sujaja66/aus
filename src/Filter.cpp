@@ -1,20 +1,33 @@
 #include "../include/Filter.h"
 
+#include <algorithm>
+
 Filter::~Filter()
 {
 }
 
 vector<RouterRecord> Filter::matchWithAddress(vector<RouterRecord> records, string &ip, uint32_t prefix)
 {
+    // vector<RouterRecord> matchedRecords;
+    // uint32_t networkIp = util.getNetwork(util.strToIP(ip), prefix);
+    // for (RouterRecord record : records)
+    // {
+    //     if (util.getNetwork(record.getIpAdd(), prefix) == networkIp)
+    //     {
+    //         matchedRecords.push_back(record);
+    //     }
+    // }
+    // return matchedRecords;
+
     vector<RouterRecord> matchedRecords;
     uint32_t networkIp = util.getNetwork(util.strToIP(ip), prefix);
-    for (RouterRecord record : records)
+
+    auto filterLambda = [&](RouterRecord &record)
     {
-        if (util.getNetwork(record.getIpAdd(), prefix) == networkIp)
-        {
-            matchedRecords.push_back(record);
-        }
-    }
+        return util.getNetwork(record.getIpAdd(), prefix) == networkIp;
+    };
+
+    copy_if(records.begin(), records.end(), back_inserter(matchedRecords), filterLambda);
     return matchedRecords;
 }
 
