@@ -79,3 +79,26 @@ uint32_t Utility::strToIP(string &ip)
     }
     return (stoi(octets[0]) << 24) + (stoi(octets[1]) << 16) + (stoi(octets[2]) << 8) + stoi(octets[3]);
 }
+
+bool Utility::isIP(string &ip)
+{
+    vector<string> octets;
+    string octet;
+    stringstream ss(ip);
+    while (getline(ss, octet, '.'))
+    {
+        octets.push_back(octet);
+    }
+    if (octets.size() != 4)
+    {
+        return false;
+    }
+    for (string octet : octets)
+    {
+        if (stoi(octet) < 0 || stoi(octet) > 255)
+        {
+            return false;
+        }
+    }
+    return true;
+}

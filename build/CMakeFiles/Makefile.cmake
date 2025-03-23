@@ -7,7 +7,7 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 # The top level Makefile was generated from the following files:
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
-  "/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/CMakeLists.txt"
+  "/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/CMakeLists.txt"
   "CMakeFiles/3.30.8/CMakeCCompiler.cmake"
   "CMakeFiles/3.30.8/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.30.8/CMakeSystem.cmake"

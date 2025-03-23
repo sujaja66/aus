@@ -1,8 +1,8 @@
 CMakeFiles/my_program.dir/src/Filter.cpp.o: \
- /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/src/Filter.cpp \
+ /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Filter.cpp \
  /usr/include/stdc-predef.h \
- /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/src/../include/Filter.h \
- /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/src/../include/RouterRecord.h \
+ /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/../include/Filter.h \
+ /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/../include/RouterRecord.h \
  /usr/include/c++/14/iostream /usr/include/c++/14/bits/requires_hosted.h \
  /usr/include/c++/14/x86_64-redhat-linux/bits/c++config.h \
  /usr/include/bits/wordsize.h \
@@ -131,7 +131,7 @@ CMakeFiles/my_program.dir/src/Filter.cpp.o: \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/c++/14/limits \
  /usr/include/c++/14/ctime /usr/include/c++/14/bits/parse_numbers.h \
- /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/src/../include/Utility.h \
+ /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/../include/Utility.h \
  /usr/include/c++/14/vector /usr/include/c++/14/bits/stl_uninitialized.h \
  /usr/include/c++/14/bits/stl_vector.h \
  /usr/include/c++/14/bits/stl_bvector.h \

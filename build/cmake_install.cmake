@@ -1,4 +1,4 @@
-# Install script for directory: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2
+# Install script for directory: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -57,6 +57,6 @@ endif()
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-  file(WRITE "/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

@@ -1,7 +1,7 @@
 CMakeFiles/my_program.dir/src/main.cpp.o: \
- /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/src/main.cpp \
+ /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/main.cpp \
  /usr/include/stdc-predef.h \
- /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/src/../include/DataManager.h \
+ /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/include/DataManager.h \
  /usr/include/c++/14/iostream /usr/include/c++/14/bits/requires_hosted.h \
  /usr/include/c++/14/x86_64-redhat-linux/bits/c++config.h \
  /usr/include/bits/wordsize.h \

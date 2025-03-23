@@ -21,5 +21,6 @@ public:
     chrono::hours getHours(string &time);
     uint32_t getNetwork(uint32_t ip, uint32_t prefix);
     uint32_t strToIP(string &ip);
+    bool isIP(string &ip);
 
 };

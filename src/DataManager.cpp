@@ -1,7 +1,7 @@
 #include "../include/DataManager.h"
-#include <../include/RouterRecord.h>
-#include <../include/Utility.h>
-#include <../include/Filter.h>
+#include "../include/Utility.h"
+#include "../include/Filter.h"
+#include "../include/RouterRecord.h"
 
 #include <iostream>
 #include <fstream>
@@ -67,14 +67,25 @@ int DataManager::run(string &filePath)
     // todo: read from console
 
     Filter filter;
-    std::string ipAddress = "8.242.144.0";
-    vector<RouterRecord> matchIp = filter.matchWithAddress(records, ipAddress, 24);
+    std::string ipAddress = "";
+
+    cout << "Enter IP address: ";
+    cin >> ipAddress;
+
+    while (!util.isIP(ipAddress))
+    {
+        cout << "Invalid IP address. Please try again." << endl;
+        cout << "Enter IP address: ";
+        cin >> ipAddress;
+    }
+
+    vector<RouterRecord> matchIp = filter.matchWithAddress(records, ipAddress);
     cout << "Matched IP: " << matchIp.size() << endl;
 
     cout << "Press Enter to exit...";
 
     cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
+    cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     return 0;
 }
