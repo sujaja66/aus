@@ -1,0 +1,3 @@
+/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/build/CMakeFiles/my_program.dir
+/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/build/CMakeFiles/edit_cache.dir
+/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/nacitanie_udajov2/build/CMakeFiles/rebuild_cache.dir
