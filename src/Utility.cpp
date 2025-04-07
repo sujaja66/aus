@@ -24,7 +24,13 @@ uint32_t Utility::getPrefix(string &prefix)
     {
         return 32;
     }
-    return stoi(prefix);
+    int tryPrefix = stoi(prefix);
+    if (tryPrefix < 0 || tryPrefix > 32)
+    {
+        std::cerr << "Error: Invalid prefix length. Defaulting to 32." << std::endl;
+        return 32;
+    }
+    return tryPrefix;
 }
 
 uint32_t Utility::getNextHop(string &nextHop)

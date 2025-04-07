@@ -276,7 +276,9 @@ CMakeFiles/my_program.dir/src/Filter.cpp.o: /home/jsuja/folder_D/uniza/4semester
   /usr/include/bits/wchar.h \
   /usr/include/bits/wctype-wchar.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/c++/14/algorithm \
   /usr/include/c++/14/backward/binders.h \
+  /usr/include/c++/14/bits/algorithmfwd.h \
   /usr/include/c++/14/bits/alloc_traits.h \
   /usr/include/c++/14/bits/allocator.h \
   /usr/include/c++/14/bits/basic_ios.h \
@@ -318,19 +320,23 @@ CMakeFiles/my_program.dir/src/Filter.cpp.o: /home/jsuja/folder_D/uniza/4semester
   /usr/include/c++/14/bits/refwrap.h \
   /usr/include/c++/14/bits/requires_hosted.h \
   /usr/include/c++/14/bits/std_abs.h \
+  /usr/include/c++/14/bits/stl_algo.h \
   /usr/include/c++/14/bits/stl_algobase.h \
   /usr/include/c++/14/bits/stl_bvector.h \
   /usr/include/c++/14/bits/stl_construct.h \
   /usr/include/c++/14/bits/stl_function.h \
+  /usr/include/c++/14/bits/stl_heap.h \
   /usr/include/c++/14/bits/stl_iterator.h \
   /usr/include/c++/14/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/14/bits/stl_iterator_base_types.h \
   /usr/include/c++/14/bits/stl_pair.h \
+  /usr/include/c++/14/bits/stl_tempbuf.h \
   /usr/include/c++/14/bits/stl_uninitialized.h \
   /usr/include/c++/14/bits/stl_vector.h \
   /usr/include/c++/14/bits/streambuf.tcc \
   /usr/include/c++/14/bits/streambuf_iterator.h \
   /usr/include/c++/14/bits/stringfwd.h \
+  /usr/include/c++/14/bits/uniform_int_dist.h \
   /usr/include/c++/14/bits/utility.h \
   /usr/include/c++/14/bits/vector.tcc \
   /usr/include/c++/14/bits/version.h \
@@ -1065,9 +1071,19 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 
 /usr/include/linux/types.h:
 
-/usr/include/linux/stddef.h:
-
 /usr/include/linux/stat.h:
+
+/usr/include/linux/close_range.h:
+
+/usr/include/sys/wait.h:
+
+/usr/include/fcntl.h:
+
+/usr/include/linux/falloc.h:
+
+/usr/include/bits/unistd_ext.h:
+
+/usr/include/bits/types/struct_statx_timestamp.h:
 
 /usr/include/c++/14/bits/stl_iterator_base_types.h:
 
@@ -1221,6 +1237,8 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 
 /usr/include/c++/14/bits/streambuf_iterator.h:
 
+/usr/include/c++/14/bits/stl_heap.h:
+
 /usr/include/c++/14/bits/stl_function.h:
 
 /usr/include/asm-generic/errno.h:
@@ -1245,10 +1263,6 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 
 /usr/include/c++/14/x86_64-redhat-linux/bits/atomic_word.h:
 
-/usr/include/sys/wait.h:
-
-/usr/include/fcntl.h:
-
 /usr/include/bits/byteswap.h:
 
 /usr/include/c++/14/bits/refwrap.h:
@@ -1261,11 +1275,13 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 
 /usr/include/bits/pthread_stack_min-dynamic.h:
 
-/usr/include/c++/14/x86_64-redhat-linux/bits/c++locale.h:
-
 /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/include/Utility.h:
 
 /usr/include/c++/14/vector:
+
+/usr/include/c++/14/x86_64-redhat-linux/bits/c++locale.h:
+
+/usr/include/c++/14/bits/uniform_int_dist.h:
 
 /usr/include/c++/14/bits/nested_exception.h:
 
@@ -1316,8 +1332,6 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 /usr/include/bits/endian.h:
 
 /usr/include/c++/14/system_error:
-
-/usr/include/linux/close_range.h:
 
 /usr/include/bits/types/error_t.h:
 
@@ -1441,13 +1455,13 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 
 /usr/include/stdlib.h:
 
+/usr/include/c++/14/algorithm:
+
 /usr/include/c++/14/bits/functional_hash.h:
 
 /usr/include/c++/14/limits:
 
 /usr/include/c++/14/new:
-
-/usr/include/c++/14/sstream:
 
 /usr/include/c++/14/string:
 
@@ -1503,6 +1517,14 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 
 /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Filter.cpp:
 
+/usr/include/c++/14/sstream:
+
+/usr/include/c++/14/bits/stl_algo.h:
+
+/usr/include/linux/stddef.h:
+
+/usr/include/c++/14/bits/stl_tempbuf.h:
+
 /usr/include/c++/14/bits/locale_classes.tcc:
 
 /usr/include/bits/endianness.h:
@@ -1538,6 +1560,8 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 /usr/include/bits/getopt_core.h:
 
 /usr/include/c++/14/bits/istream.tcc:
+
+/usr/include/c++/14/bits/algorithmfwd.h:
 
 /usr/include/bits/siginfo-consts-arch.h:
 
@@ -1580,9 +1604,3 @@ CMakeFiles/my_program.dir/src/main.cpp.o: /home/jsuja/folder_D/uniza/4semester/a
 /usr/include/bits/types/struct_sigstack.h:
 
 /usr/include/bits/types/struct_statx.h:
-
-/usr/include/bits/types/struct_statx_timestamp.h:
-
-/usr/include/bits/unistd_ext.h:
-
-/usr/include/linux/falloc.h:

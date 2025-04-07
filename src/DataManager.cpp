@@ -64,7 +64,7 @@ int DataManager::run(string &filePath)
     file.close();
 
 
-    // todo: read from console
+    // todo: while and pick option menu
 
     Filter filter;
     std::string ipAddress = "";

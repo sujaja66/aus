@@ -1,6 +1,6 @@
 #include "../include/RouterRecord.h"
 
-RouterRecord::RouterRecord(uint32_t ipAdd, uint32_t prefix, uint32_t nextHop, chrono::seconds seconds, chrono::minutes minutes, chrono::hours hours)
+RouterRecord::RouterRecord(uint32_t ipAdd, uint8_t prefix, uint32_t nextHop, chrono::seconds seconds, chrono::minutes minutes, chrono::hours hours)
 {
     this->ipAdd = ipAdd;
     this->prefix = prefix;
