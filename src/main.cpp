@@ -1,75 +1,712 @@
 #include "../include/DataManager.h"
-#include "../include/Utility.h"  
-#include "../include/Filter.h"
+#include "../include/utils/Utility.h"
+#include "../include/utils/Filter.h"
 #include "../include/RouterRecord.h"
 
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <vector>
 #include <sstream>
 #include <unistd.h>
-#include <QApplication>
-#include <QFileDialog>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <sys/wait.h>
+#include <limits>
 
 using namespace std;
 
-std::string open_file_dialog(QApplication &app)
+DataManager dataManager = DataManager();
+
+class ConsoleOutput
 {
-    QString file_path = QFileDialog::getOpenFileName(
-        nullptr,
-        "Open File",
-        QString(),
-        "All Files (*.*)");
-    return file_path.toStdString();
-}
+private:
+    static Utility util;
+
+    // Menu display functions
+    static void menu()
+    {
+        cout << "\n===== MAIN MENU =====\n";
+        cout << "1. Enter searching mode\n";
+        cout << "2. Enter tree navigation mode\n";
+        cout << "3. Print the entire tree\n";
+        cout << "4. Clear the screen\n";
+        cout << "0. Exit\n";
+        cout << "Enter your choice: ";
+    }
+
+    static void searchMenu()
+    {
+        cout << "\n===== SEARCH MENU =====\n";
+        cout << "1. Search by IP\n";
+        cout << "2. Search by Prefix\n";
+        cout << "3. Search by Next Hop\n";
+        cout << "4. Search by Lifetime\n";
+        cout << "5. Clear the screen\n";
+        cout << "0. Back to main menu\n";
+        cout << "Enter your choice: ";
+    }
+
+    static void printTreeMenu()
+    {
+        cout << "\n===== TREE NAVIGATION MENU =====\n";
+        cout << "1. Print tree (post order)\n";
+        cout << "2. Print tree (pre order)\n";
+        cout << "3. Print subtree from current node\n";
+        cout << "4. Print current node details\n";
+        cout << "5. Move up to parent node\n";
+        cout << "6. Move down to child node\n";
+        cout << "7. Filter results from current node\n";
+        cout << "8. Clear the screen\n";
+        cout << "0. Back to main menu\n";
+        cout << "Enter your choice: ";
+    }
+
+    // Utility functions
+    static int readNumberInRange(int lower, int upper)
+    {
+        int number;
+        bool valid = false;
+
+        while (!valid)
+        {
+            cin >> number;
+            if (cin.fail())
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Invalid input. Please enter a number between " << lower << " and " << upper << ": ";
+                continue;
+            }
+
+            if (number >= lower && number <= upper)
+            {
+                valid = true;
+            }
+            else
+            {
+                cout << "Number out of range. Please enter a number between " << lower << " and " << upper << ": ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            }
+        }
+
+        return number;
+    }
+
+    static void runClearScreen()
+    {
+        system("clear");
+    }
+
+    // Search functions
+    static void searchDataStructureChoice(const string &searchType, void (*treeSearchMethod)(), void (*manualSearchMethod)())
+    {
+        runClearScreen();
+        cout << "Choose data structure to search " << searchType << " in:\n";
+        cout << "1. Using Tree\n";
+        cout << "2. Manually using Array\n";
+        cout << "0. Back to search menu\n";
+        cout << "Enter your choice: ";
+
+        int choice = readNumberInRange(0, 2);
+        if (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                treeSearchMethod(); // Call the function directly
+                break;
+            case 2:
+                manualSearchMethod(); // Call the function directly
+                break;
+            }
+        }
+    }
+
+    static void searchByIP()
+    {
+        runClearScreen();
+        cout << "Choose data structure to search in:\n";
+        cout << "1. Using Tree\n";
+        cout << "2. Manually using Array\n";
+        cout << "0. Back to search menu\n";
+        cout << "Enter your choice: ";
+
+        int choice = readNumberInRange(0, 2);
+        if (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                searchInTree();
+                break;
+            case 2:
+                searchIPManually();
+                break;
+            }
+        }
+    }
+
+    static void searchInTree()
+    {
+        runClearScreen();
+        cout << "Enter IP address: ";
+        string ip;
+        cin >> ip;
+
+        while (!util.isIP(ip))
+        {
+            cout << "Invalid IP address format.\n";
+            cout << "Please enter a valid IP address: ";
+            cin >> ip;
+        }
+
+        uint32_t ipInt = util.getIPAdd(ip);
+        cout << "Enter prefix: ";
+        int prefix = readNumberInRange(0, 32);
+
+        dataManager.searchByIPTree(ipInt, prefix);
+    }
+
+    static void searchIPManually()
+    {
+        runClearScreen();
+        cout << "Enter IP address: ";
+        string ip;
+        cin >> ip;
+
+        while (!util.isIP(ip))
+        {
+            cout << "Invalid IP address format.\n";
+            cout << "Please enter a valid IP address: ";
+            cin >> ip;
+        }
+
+        uint32_t ipInt = util.getIPAdd(ip);
+        cout << "Enter prefix: ";
+        int prefix = readNumberInRange(0, 32);
+
+        dataManager.searchByIP(ipInt, prefix);
+    }
+
+    static void searchByPrefix()
+    {
+        runClearScreen();
+        cout << "Choose data structure to search in:\n";
+        cout << "1. Using Tree\n";
+        cout << "2. Manually using Array\n";
+        cout << "0. Back to search menu\n";
+        cout << "Enter your choice: ";
+
+        int choice = readNumberInRange(0, 2);
+        if (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                searchPrefixInTree();
+                break;
+            case 2:
+                searchPrefixManually();
+                break;
+            }
+        }
+    }
+
+    static void searchPrefixInTree()
+    {
+        runClearScreen();
+        cout << "Enter prefix: ";
+        string prefix;
+        cin >> prefix;
+
+        while (!util.isPrefix(prefix))
+        {
+            cout << "Invalid prefix format.\n";
+            cout << "Please enter a valid prefix: ";
+            cin >> prefix;
+        }
+
+        dataManager.searchByPrefixTree(stoi(prefix));
+    }
+
+    static void searchPrefixManually()
+    {
+        runClearScreen();
+        cout << "Enter prefix: ";
+        string prefix;
+        cin >> prefix;
+
+        while (!util.isPrefix(prefix))
+        {
+            cout << "Invalid prefix format.\n";
+            cout << "Please enter a valid prefix: ";
+            cin >> prefix;
+        }
+
+        dataManager.searchByPrefix(stoi(prefix));
+    }
+
+    static void searchByNextHop()
+    {
+        runClearScreen();
+        cout << "Choose data structure to search in:\n";
+        cout << "1. Using Tree\n";
+        cout << "2. Manually using Array\n";
+        cout << "0. Back to search menu\n";
+        cout << "Enter your choice: ";
+
+        int choice = readNumberInRange(0, 2);
+        if (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                searchNextHopInTree();
+                break;
+            case 2:
+                searchNextHopManually();
+                break;
+            }
+        }
+    }
+
+    static void searchNextHopInTree()
+    {
+        runClearScreen();
+        cout << "Enter next hop IP address: ";
+        string nextHop;
+        cin >> nextHop;
+
+        while (!util.isIP(nextHop))
+        {
+            cout << "Invalid IP address format.\n";
+            cout << "Please enter a valid next hop IP address: ";
+            cin >> nextHop;
+        }
+
+        dataManager.searchByNextHopTree(stoi(nextHop));
+    }
+
+    static void searchNextHopManually()
+    {
+        runClearScreen();
+        cout << "Enter next hop IP address: ";
+        string nextHop;
+        cin >> nextHop;
+
+        while (!util.isIP(nextHop))
+        {
+            cout << "Invalid IP address format.\n";
+            cout << "Please enter a valid next hop IP address: ";
+            cin >> nextHop;
+        }
+
+        dataManager.searchByNextHop(stoi(nextHop));
+    }
+
+    static void searchByLifetime()
+    {
+        runClearScreen();
+        cout << "Choose data structure to search in:\n";
+        cout << "1. Using Tree\n";
+        cout << "2. Manually using Array\n";
+        cout << "0. Back to search menu\n";
+        cout << "Enter your choice: ";
+
+        int choice = readNumberInRange(0, 2);
+        if (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                searchLifetimeInTree();
+                break;
+            case 2:
+                searchLifetimeManually();
+                break;
+            }
+        }
+    }
+
+    static void collectLifetimeValues(int &minH, int &minM, int &minS, int &maxH, int &maxM, int &maxS)
+    {
+        // Collect minimum lifetime values
+        cout << "Enter minimum hours: ";
+        cin >> minH;
+        while (minH < 0)
+        {
+            cout << "Lifetime cannot be negative.\n";
+            cout << "Please enter a valid lifetime: ";
+            cin >> minH;
+        }
+
+        cout << "Enter minimum minutes: ";
+        cin >> minM;
+        while (minM < 0)
+        {
+            cout << "Lifetime cannot be negative.\n";
+            cout << "Please enter a valid lifetime: ";
+            cin >> minM;
+        }
+
+        cout << "Enter minimum seconds: ";
+        cin >> minS;
+        while (minS < 0)
+        {
+            cout << "Lifetime cannot be negative.\n";
+            cout << "Please enter a valid lifetime: ";
+            cin >> minS;
+        }
+
+        // Calculate minimum lifetime in seconds
+        int minLifetime = minH * 3600 + minM * 60 + minS;
+
+        // Collect maximum lifetime values
+        cout << "Enter maximum hours: ";
+        cin >> maxH;
+        while (maxH < 0)
+        {
+            cout << "Lifetime cannot be negative.\n";
+            cout << "Please enter a valid lifetime: ";
+            cin >> maxH;
+        }
+
+        cout << "Enter maximum minutes: ";
+        cin >> maxM;
+        while (maxM < 0)
+        {
+            cout << "Lifetime cannot be negative.\n";
+            cout << "Please enter a valid lifetime: ";
+            cin >> maxM;
+        }
+
+        cout << "Enter maximum seconds: ";
+        cin >> maxS;
+        while (maxS < 0)
+        {
+            cout << "Lifetime cannot be negative.\n";
+            cout << "Please enter a valid lifetime: ";
+            cin >> maxS;
+        }
+
+        // Calculate maximum lifetime in seconds
+        int maxLifetime = maxH * 3600 + maxM * 60 + maxS;
+
+        // Validate that max is greater than or equal to min
+        while (maxLifetime < minLifetime)
+        {
+            cout << "Maximum lifetime must be greater than or equal to minimum lifetime.\n";
+            cout << "Current minimum lifetime: " << minH << "h " << minM << "m " << minS << "s (" << minLifetime << " seconds)\n";
+            cout << "Please re-enter maximum lifetime values:\n";
+
+            cout << "Enter maximum hours: ";
+            cin >> maxH;
+            cout << "Enter maximum minutes: ";
+            cin >> maxM;
+            cout << "Enter maximum seconds: ";
+            cin >> maxS;
+
+            maxLifetime = maxH * 3600 + maxM * 60 + maxS;
+        }
+    }
+
+    static void searchLifetimeInTree()
+    {
+        runClearScreen();
+
+        int minH, minM, minS, maxH, maxM, maxS;
+        collectLifetimeValues(minH, minM, minS, maxH, maxM, maxS);
+
+        // Call the DataManager method with the calculated lifetimes
+        dataManager.searchByLifetimeTree(hours(maxH), minutes(maxM), seconds(maxS), hours(minH), minutes(minM), seconds(minS));
+    }
+
+    static void searchLifetimeManually()
+    {
+        runClearScreen();
+
+        int minH, minM, minS, maxH, maxM, maxS;
+        collectLifetimeValues(minH, minM, minS, maxH, maxM, maxS);
+
+        // Call the DataManager method with the calculated lifetimes
+        dataManager.searchByLifetime(hours(maxH), minutes(maxM), seconds(maxS), hours(minH), minutes(minM), seconds(minS));
+    }
+
+    // New method for filtering from current node
+    static void filterFromCurrentNode()
+    {
+        runClearScreen();
+        cout << "=== Filter from Current Node ===\n";
+        cout << "1. Filter by IP\n";
+        cout << "2. Filter by Prefix\n";
+        cout << "3. Filter by Next Hop\n";
+        cout << "4. Filter by Lifetime\n";
+        cout << "0. Back\n";
+        cout << "Enter your choice: ";
+
+        int choice = readNumberInRange(0, 4);
+        switch (choice)
+        {
+        case 1:
+            filterByIPFromCurrentNode();
+            break;
+        case 2:
+            filterByPrefixFromCurrentNode();
+            break;
+        case 3:
+            filterByNextHopFromCurrentNode();
+            break;
+        case 4:
+            filterByLifetimeFromCurrentNode();
+            break;
+        }
+    }
+
+    static void filterByIPFromCurrentNode()
+    {
+        runClearScreen();
+        cout << "Enter IP address to filter by: ";
+        string ip;
+        cin >> ip;
+
+        while (!util.isIP(ip))
+        {
+            cout << "Invalid IP address format.\n";
+            cout << "Please enter a valid IP address: ";
+            cin >> ip;
+        }
+
+        uint32_t ipInt = util.getIPAdd(ip);
+        cout << "Enter prefix: ";
+        int prefix = readNumberInRange(0, 32);
+
+        // Assuming you'll add a filterByIPFromNode method to DataManager
+        dataManager.filterByIPFromNode(ipInt, prefix);
+    }
+
+    static void filterByPrefixFromCurrentNode()
+    {
+        runClearScreen();
+        cout << "Enter prefix to filter by: ";
+        string prefix;
+        cin >> prefix;
+
+        while (!util.isPrefix(prefix))
+        {
+            cout << "Invalid prefix format.\n";
+            cout << "Please enter a valid prefix: ";
+            cin >> prefix;
+        }
+
+        // Assuming you'll add a filterByPrefixFromNode method to DataManager
+        dataManager.filterByPrefixFromNode(stoi(prefix));
+    }
+
+    static void filterByNextHopFromCurrentNode()
+    {
+        runClearScreen();
+        cout << "Enter next hop IP to filter by: ";
+        string nextHop;
+        cin >> nextHop;
+
+        while (!util.isIP(nextHop))
+        {
+            cout << "Invalid IP address format.\n";
+            cout << "Please enter a valid next hop IP address: ";
+            cin >> nextHop;
+        }
+
+        // Assuming you'll add a filterByNextHopFromNode method to DataManager
+        dataManager.filterByNextHopFromNode(stoi(nextHop));
+    }
+
+    static void filterByLifetimeFromCurrentNode()
+    {
+        runClearScreen();
+
+        int minH, minM, minS, maxH, maxM, maxS;
+        collectLifetimeValues(minH, minM, minS, maxH, maxM, maxS);
+
+        // Assuming you'll add a filterByLifetimeFromNode method to DataManager
+        dataManager.filterByLifetimeFromNode(hours(maxH), minutes(maxM), seconds(maxS), hours(minH), minutes(minM), seconds(minS));
+    }
+
+    // New method for selecting a child node to navigate to
+    static void runMoveDown()
+    {
+        int maxChilds = dataManager.childCount();
+
+        if (maxChilds == 0)
+        {
+            cout << "Current node has no children.\n";
+            cout << "Press Enter to continue...";
+            cin.ignore();
+            cin.get();
+            return;
+        }
+
+        cout << "Current node has " << maxChilds << " child(ren):\n";
+
+        // Display information about each child
+        for (int i = 0; i < maxChilds; i++)
+        {
+            cout << "Child " << i << ": ";
+            dataManager.printChildInfo(i); // This method needs to be implemented in DataManager
+            cout << "\n";
+        }
+
+        cout << "\nEnter child number (0-" << maxChilds - 1 << ") to navigate to: ";
+
+        int choice = readNumberInRange(0, maxChilds - 1);
+        dataManager.moveDown(choice);
+
+        cout << "Moved to child " << choice << "\n";
+        cout << "Press Enter to continue...";
+        cin.ignore();
+        cin.get();
+    }
+
+public:
+    static void runMenu()
+    {
+        runClearScreen();
+        menu();
+        int choice = readNumberInRange(0, 4);
+
+        while (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                runSearchMenu();
+                break;
+            case 2:
+                runPrintTreeMenu();
+                break;
+            case 3:
+                dataManager.printTree();
+                cout << "\nPress Enter to continue...";
+                cin.ignore();
+                cin.get();
+                break;
+            case 4:
+                runClearScreen();
+                break;
+            }
+
+            menu();
+            choice = readNumberInRange(0, 4);
+        }
+
+        cout << "Exiting program...\n";
+    }
+
+    static void runSearchMenu()
+    {
+        runClearScreen();
+        searchMenu();
+        int choice = readNumberInRange(0, 5);
+
+        while (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                searchByIP();
+                break;
+            case 2:
+                searchByPrefix();
+                break;
+            case 3:
+                searchByNextHop();
+                break;
+            case 4:
+                searchByLifetime();
+                break;
+            case 5:
+                runClearScreen();
+                break;
+            }
+
+            searchMenu();
+            choice = readNumberInRange(0, 5);
+        }
+    }
+
+    static void runPrintTreeMenu()
+    {
+        runClearScreen();
+        printTreeMenu();
+        int choice = readNumberInRange(0, 8);
+
+        while (choice != 0)
+        {
+            switch (choice)
+            {
+            case 1:
+                dataManager.printTree();
+                cout << "\nPress Enter to continue...";
+                cin.ignore();
+                cin.get();
+                break;
+            case 2:
+                dataManager.printTreePreOrder();
+                cout << "\nPress Enter to continue...";
+                cin.ignore();
+                cin.get();
+                break;
+            case 3:
+                dataManager.printTreeCureentNode();
+                cout << "\nPress Enter to continue...";
+                cin.ignore();
+                cin.get();
+                break;
+            case 4:
+                dataManager.printCurrentNode();
+                cout << "\nPress Enter to continue...";
+                cin.ignore();
+                cin.get();
+                break;
+            case 5:
+                dataManager.moveUp();
+                cout << "Moved up to parent node.\n";
+                cout << "Press Enter to continue...";
+                cin.ignore();
+                cin.get();
+                break;
+            case 6:
+                runMoveDown();
+                break;
+            case 7:
+                filterFromCurrentNode();
+                break;
+            case 8:
+                runClearScreen();
+                break;
+            }
+
+            printTreeMenu();
+            choice = readNumberInRange(0, 8);
+        }
+    }
+};
+
+// Define the static member variable
+Utility ConsoleOutput::util = Utility();
 
 int main(int argc, char *argv[])
 {
-    if (isatty(STDOUT_FILENO) == 0)
-    {
+    string filePath = "../data/RT.txt";
 
-        pid_t pid = fork();
-        if (pid == 0)
-        {
-            execlp("gnome-terminal", "gnome-terminal", "--", argv[0], NULL);
-            execlp("konsole", "konsole", "-e", argv[0], NULL);
-            execlp("xterm", "xterm", "-e", argv[0], NULL);
+    cout << "Loading router data from: " << filePath << endl;
+    dataManager.read(filePath);
 
-            std::cerr << "Failed to open a terminal." << std::endl;
-            exit(1);
-        }
-        else if (pid > 0)
-        {
-            return 0;
-        }
-        else
-        {
-            std::cerr << "Fork failed." << std::endl;
-            return 1;
-        }
-    }
+    cout << "Building routing tree..." << endl;
+    dataManager.createTree();
 
-    QApplication app(argc, argv);
-
-    cout << "Opening file dialog..." << endl;
-    string filePath = open_file_dialog(app);
-    cout << "File path: " << filePath << endl;
-
-    if (filePath.empty())
-    {
-        cerr << "No file selected. Exiting..." << endl;
-        return 1;
-    }
-
-    // string filePath = "../data/RT.txt";
-
-    DataManager dataManager = DataManager();
-    dataManager.run(filePath);
+    cout << "Router application initialized successfully!" << endl;
+    ConsoleOutput::runMenu();
 
     return 0;
 }

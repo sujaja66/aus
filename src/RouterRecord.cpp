@@ -49,3 +49,9 @@ chrono::seconds RouterRecord::getLifetime()
     return this->hours + this->minutes + this->seconds;
 }
 
+string RouterRecord::toString()
+{
+    return to_string(this->ipAdd) + "/" + to_string(this->prefix) + " " + to_string(this->nextHop) + " " + to_string(this->seconds.count()) + " " + to_string(this->minutes.count()) + " " + to_string(this->hours.count());
+}
+
+

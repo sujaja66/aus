@@ -25,4 +25,5 @@ public:
     chrono::minutes getMinutes();
     chrono::hours getHours();
     chrono::seconds getLifetime();
+    string toString();
 };

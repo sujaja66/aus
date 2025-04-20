@@ -10,8 +10,8 @@ include_directories(include)
 
 add_executable(my_program
     src/main.cpp
-    src/Utility.cpp
-    src/Filter.cpp
+    src/utils/Utility.cpp
+    src/utils/Filter.cpp
     src/RouterRecord.cpp
     src/DataManager.cpp
 )
