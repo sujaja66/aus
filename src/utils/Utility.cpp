@@ -24,13 +24,22 @@ uint32_t Utility::getPrefix(string &prefix)
     {
         return 32;
     }
-    int tryPrefix = stoi(prefix);
-    if (tryPrefix < 0 || tryPrefix > 32)
+    try
     {
-        std::cerr << "Error: Invalid prefix length. Defaulting to 32." << std::endl;
+        int tryPrefix = stoi(prefix);
+        if (tryPrefix < 0 || tryPrefix > 32)
+        {
+            std::cerr << "Error: Invalid prefix length. Defaulting to 32." << std::endl;
+            return 32;
+        }
+        return tryPrefix;
+    }
+    catch (exception &e)
+    {
+        std::cerr << "Error: Exception occurred while converting prefix: " << e.what() << std::endl;
+        std::cerr << "Defaulting to 32." << std::endl;
         return 32;
     }
-    return tryPrefix;
 }
 
 uint32_t Utility::getNextHop(string &nextHop)
@@ -215,7 +224,8 @@ bool Utility::compareOctets(int ip1, int ip2, int prefix)
     return ((ip1 >> (8 - prefix)) == (ip2 >> (8 - prefix)));
 }
 
-string Utility::IPintToString(uint32_t ip){
+string Utility::IPintToString(uint32_t ip)
+{
     stringstream ss;
     ss << ((ip >> 24) & 0xFF) << "."
        << ((ip >> 16) & 0xFF) << "."

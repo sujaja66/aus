@@ -3,69 +3,57 @@
 #include <stack>
 #include <memory>
 
-template <typename T>
+template <typename Value>
 class NodeIterator
 {
 private:
-    using NodePtr = std::shared_ptr<TreeNode<T>>;
-    NodePtr current_;
-    std::stack<std::pair<NodePtr, size_t>> path_; // Stores (node, child_index) pairs
+    TreeNode<Value> *current_;
+    std::stack<std::pair<TreeNode<Value> *, size_t>> path_;
 
-    // Initialize path for traversal
     void initialize()
     {
         if (current_)
         {
-            // Start at root with no children visited
             path_.push({current_, 0});
             find_next_valid_node();
         }
     }
 
-    // Find the next valid node in a depth-first traversal
     void find_next_valid_node()
     {
         while (!path_.empty())
         {
             auto &[node, child_index] = path_.top();
 
-            // If we've processed all children, go back up
             if (child_index >= node->getChilds().size())
             {
                 path_.pop();
                 if (!path_.empty())
                 {
-                    // Move to next child of parent
                     path_.top().second++;
                 }
                 continue;
             }
 
-            // Move to the next child
-            current_ = node->getChilds()[child_index];
-            // Prepare to visit its first child next
+            current_ = node->getChilds()[child_index].get();
             path_.push({current_, 0});
             return;
         }
 
-        // If we get here, we've traversed the entire tree
         current_ = nullptr;
     }
 
 public:
-    // Constructor
-    NodeIterator(NodePtr root = nullptr) : current_(root)
+    NodeIterator(TreeNode<Value> *root = nullptr) : current_(root)
     {
         initialize();
     }
 
-    // Create end Nodeiterator
     static NodeIterator end()
     {
         return NodeIterator(nullptr);
     }
 
-    // Comparison operators
     bool operator!=(const NodeIterator &other) const
     {
         return current_ != other.current_;
@@ -76,12 +64,11 @@ public:
         return current_ == other.current_;
     }
 
-    // Dereference operator
-    T &operator*()
+    Value &operator*()
     {
         if (!current_)
         {
-            throw std::runtime_error("Attempting to dereference null Nodeiterator");
+            throw std::runtime_error("Attempting to dereference null NodeIterator");
         }
         return current_->getData();
     }
@@ -107,7 +94,7 @@ public:
         return tmp;
     }
 
-    NodePtr node() const
+    TreeNode<Value> *node() const
     {
         return current_;
     }

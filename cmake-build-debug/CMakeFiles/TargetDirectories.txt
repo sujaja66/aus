@@ -1,3 +1,0 @@
-/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/cmake-build-debug/CMakeFiles/my_program.dir
-/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/cmake-build-debug/CMakeFiles/edit_cache.dir
-/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/cmake-build-debug/CMakeFiles/rebuild_cache.dir

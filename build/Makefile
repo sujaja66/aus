@@ -153,30 +153,6 @@ src/DataManager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/DataManager.cpp.s
 .PHONY : src/DataManager.cpp.s
 
-src/Filter.o: src/Filter.cpp.o
-.PHONY : src/Filter.o
-
-# target to build an object file
-src/Filter.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/Filter.cpp.o
-.PHONY : src/Filter.cpp.o
-
-src/Filter.i: src/Filter.cpp.i
-.PHONY : src/Filter.i
-
-# target to preprocess a source file
-src/Filter.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/Filter.cpp.i
-.PHONY : src/Filter.cpp.i
-
-src/Filter.s: src/Filter.cpp.s
-.PHONY : src/Filter.s
-
-# target to generate assembly for a file
-src/Filter.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/Filter.cpp.s
-.PHONY : src/Filter.cpp.s
-
 src/RouterRecord.o: src/RouterRecord.cpp.o
 .PHONY : src/RouterRecord.o
 
@@ -200,30 +176,6 @@ src/RouterRecord.s: src/RouterRecord.cpp.s
 src/RouterRecord.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/RouterRecord.cpp.s
 .PHONY : src/RouterRecord.cpp.s
-
-src/Utility.o: src/Utility.cpp.o
-.PHONY : src/Utility.o
-
-# target to build an object file
-src/Utility.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/Utility.cpp.o
-.PHONY : src/Utility.cpp.o
-
-src/Utility.i: src/Utility.cpp.i
-.PHONY : src/Utility.i
-
-# target to preprocess a source file
-src/Utility.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/Utility.cpp.i
-.PHONY : src/Utility.cpp.i
-
-src/Utility.s: src/Utility.cpp.s
-.PHONY : src/Utility.s
-
-# target to generate assembly for a file
-src/Utility.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/Utility.cpp.s
-.PHONY : src/Utility.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -249,6 +201,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/utils/Filter.o: src/utils/Filter.cpp.o
+.PHONY : src/utils/Filter.o
+
+# target to build an object file
+src/utils/Filter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/utils/Filter.cpp.o
+.PHONY : src/utils/Filter.cpp.o
+
+src/utils/Filter.i: src/utils/Filter.cpp.i
+.PHONY : src/utils/Filter.i
+
+# target to preprocess a source file
+src/utils/Filter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/utils/Filter.cpp.i
+.PHONY : src/utils/Filter.cpp.i
+
+src/utils/Filter.s: src/utils/Filter.cpp.s
+.PHONY : src/utils/Filter.s
+
+# target to generate assembly for a file
+src/utils/Filter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/utils/Filter.cpp.s
+.PHONY : src/utils/Filter.cpp.s
+
+src/utils/Utility.o: src/utils/Utility.cpp.o
+.PHONY : src/utils/Utility.o
+
+# target to build an object file
+src/utils/Utility.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/utils/Utility.cpp.o
+.PHONY : src/utils/Utility.cpp.o
+
+src/utils/Utility.i: src/utils/Utility.cpp.i
+.PHONY : src/utils/Utility.i
+
+# target to preprocess a source file
+src/utils/Utility.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/utils/Utility.cpp.i
+.PHONY : src/utils/Utility.cpp.i
+
+src/utils/Utility.s: src/utils/Utility.cpp.s
+.PHONY : src/utils/Utility.s
+
+# target to generate assembly for a file
+src/utils/Utility.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_program.dir/build.make CMakeFiles/my_program.dir/src/utils/Utility.cpp.s
+.PHONY : src/utils/Utility.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -261,18 +261,18 @@ help:
 	@echo "... src/DataManager.o"
 	@echo "... src/DataManager.i"
 	@echo "... src/DataManager.s"
-	@echo "... src/Filter.o"
-	@echo "... src/Filter.i"
-	@echo "... src/Filter.s"
 	@echo "... src/RouterRecord.o"
 	@echo "... src/RouterRecord.i"
 	@echo "... src/RouterRecord.s"
-	@echo "... src/Utility.o"
-	@echo "... src/Utility.i"
-	@echo "... src/Utility.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/utils/Filter.o"
+	@echo "... src/utils/Filter.i"
+	@echo "... src/utils/Filter.s"
+	@echo "... src/utils/Utility.o"
+	@echo "... src/utils/Utility.i"
+	@echo "... src/utils/Utility.s"
 .PHONY : help
 
 

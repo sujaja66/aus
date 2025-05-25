@@ -2,41 +2,43 @@
 #include <memory>
 #include "TreeNode.h"
 #include "myArray.h"
+#include "NodeIterator.h"
+#include "RouterRecord.h"
 
-template <typename T>
+template <typename Value>
 class Tree
 {
 private:
-    using NodePtr = std::shared_ptr<TreeNode<T>>;
-    NodePtr root_;
-    NodePtr current_ = root_;
-    NodePtr lastChild_ = nullptr;
+    std::unique_ptr<TreeNode<Value>> root_;
+    TreeNode<Value> *current_;
+    TreeNode<Value> *lastChild_;
     size_t size = 1;
 
 public:
-    Tree() : root_(std::make_shared<TreeNode<T>>(0, nullptr, T(), 0)) {};
-
-    NodePtr getRoot() const { return root_; };
-
-    NodePtr addRecord(const RouterRecord &record, const myArray<int> &octets)
+    Tree()
     {
-        NodePtr current = root_;
+        root_ = std::make_unique<TreeNode<Value>>();
+        current_ = root_.get();
+    };
+
+    TreeNode<Value> *getRoot()
+    {
+        return root_.get();
+    };
+
+    TreeNode<Value> *addRecord(const RouterRecord &record, const myArray<int> &octets)
+    {
+        TreeNode<Value> *current = root_.get();
 
         for (size_t i = 0; i < octets.size(); i++)
         {
-            NodePtr child = current->findChild(octets[i]);
+            int octet = octets[i];
+            TreeNode<Value> *child = current->findChild(octet);
 
             if (!child)
             {
-                if (i < octets.size() - 1)
-                {
-                    current->addChild(T(), octets[i]);
-                }
-                else
-                {
-                    current->addChild(record, octets[i]);
-                }
-                child = current->getChilds().back();
+                current->addChild(record, octet);
+                child = current->findChild(octet);
                 size++;
             }
 
@@ -45,48 +47,35 @@ public:
 
         lastChild_ = current;
         return current;
-    }
+    };
 
-    void setCurent(NodePtr node)
+    void setCurent(TreeNode<Value> *node)
     {
         current_ = node;
     }
 
-    NodePtr getCurent() const
+    TreeNode<Value> *getCurent()
     {
         return current_;
-    }
-
-
-
-    template <typename U>
-    class Iterator
-    {
-    public:
-        static Iterator<U> end()
-        {
-            return Iterator<U>(nullptr);
-        }
     };
 
-    Iterator<T> begin()
+    bool isEmpty()
     {
-        return Iterator<T>(root_);
-    }
+        return root_ == nullptr;
+    };
 
-    Iterator<T> end()
-    {
-        return Iterator<T>::end();
-    }
-
-    bool isEmpty() const
-    {
-        return root_->getChilds().empty();
-    }
-
-    size_t getSize() const
+    size_t getSize()
     {
         return size;
-    }
+    };
 
-};
+    NodeIterator<Value> begin()
+    {
+        return NodeIterator<Value>(root_.get());
+    };
+
+    NodeIterator<Value> end()
+    {
+        return NodeIterator<Value>::end();
+    };
+};  

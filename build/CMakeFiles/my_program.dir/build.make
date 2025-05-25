@@ -83,33 +83,33 @@ CMakeFiles/my_program.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/my_program.dir/src/main.cpp.s"
 	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/main.cpp -o CMakeFiles/my_program.dir/src/main.cpp.s
 
-CMakeFiles/my_program.dir/src/Utility.cpp.o: CMakeFiles/my_program.dir/flags.make
-CMakeFiles/my_program.dir/src/Utility.cpp.o: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Utility.cpp
-CMakeFiles/my_program.dir/src/Utility.cpp.o: CMakeFiles/my_program.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/my_program.dir/src/Utility.cpp.o"
-	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/my_program.dir/src/Utility.cpp.o -MF CMakeFiles/my_program.dir/src/Utility.cpp.o.d -o CMakeFiles/my_program.dir/src/Utility.cpp.o -c /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Utility.cpp
+CMakeFiles/my_program.dir/src/utils/Utility.cpp.o: CMakeFiles/my_program.dir/flags.make
+CMakeFiles/my_program.dir/src/utils/Utility.cpp.o: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Utility.cpp
+CMakeFiles/my_program.dir/src/utils/Utility.cpp.o: CMakeFiles/my_program.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/my_program.dir/src/utils/Utility.cpp.o"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/my_program.dir/src/utils/Utility.cpp.o -MF CMakeFiles/my_program.dir/src/utils/Utility.cpp.o.d -o CMakeFiles/my_program.dir/src/utils/Utility.cpp.o -c /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Utility.cpp
 
-CMakeFiles/my_program.dir/src/Utility.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/my_program.dir/src/Utility.cpp.i"
-	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Utility.cpp > CMakeFiles/my_program.dir/src/Utility.cpp.i
+CMakeFiles/my_program.dir/src/utils/Utility.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/my_program.dir/src/utils/Utility.cpp.i"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Utility.cpp > CMakeFiles/my_program.dir/src/utils/Utility.cpp.i
 
-CMakeFiles/my_program.dir/src/Utility.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/my_program.dir/src/Utility.cpp.s"
-	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Utility.cpp -o CMakeFiles/my_program.dir/src/Utility.cpp.s
+CMakeFiles/my_program.dir/src/utils/Utility.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/my_program.dir/src/utils/Utility.cpp.s"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Utility.cpp -o CMakeFiles/my_program.dir/src/utils/Utility.cpp.s
 
-CMakeFiles/my_program.dir/src/Filter.cpp.o: CMakeFiles/my_program.dir/flags.make
-CMakeFiles/my_program.dir/src/Filter.cpp.o: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Filter.cpp
-CMakeFiles/my_program.dir/src/Filter.cpp.o: CMakeFiles/my_program.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/my_program.dir/src/Filter.cpp.o"
-	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/my_program.dir/src/Filter.cpp.o -MF CMakeFiles/my_program.dir/src/Filter.cpp.o.d -o CMakeFiles/my_program.dir/src/Filter.cpp.o -c /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Filter.cpp
+CMakeFiles/my_program.dir/src/utils/Filter.cpp.o: CMakeFiles/my_program.dir/flags.make
+CMakeFiles/my_program.dir/src/utils/Filter.cpp.o: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Filter.cpp
+CMakeFiles/my_program.dir/src/utils/Filter.cpp.o: CMakeFiles/my_program.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/my_program.dir/src/utils/Filter.cpp.o"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/my_program.dir/src/utils/Filter.cpp.o -MF CMakeFiles/my_program.dir/src/utils/Filter.cpp.o.d -o CMakeFiles/my_program.dir/src/utils/Filter.cpp.o -c /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Filter.cpp
 
-CMakeFiles/my_program.dir/src/Filter.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/my_program.dir/src/Filter.cpp.i"
-	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Filter.cpp > CMakeFiles/my_program.dir/src/Filter.cpp.i
+CMakeFiles/my_program.dir/src/utils/Filter.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/my_program.dir/src/utils/Filter.cpp.i"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Filter.cpp > CMakeFiles/my_program.dir/src/utils/Filter.cpp.i
 
-CMakeFiles/my_program.dir/src/Filter.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/my_program.dir/src/Filter.cpp.s"
-	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/Filter.cpp -o CMakeFiles/my_program.dir/src/Filter.cpp.s
+CMakeFiles/my_program.dir/src/utils/Filter.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/my_program.dir/src/utils/Filter.cpp.s"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/utils/Filter.cpp -o CMakeFiles/my_program.dir/src/utils/Filter.cpp.s
 
 CMakeFiles/my_program.dir/src/RouterRecord.cpp.o: CMakeFiles/my_program.dir/flags.make
 CMakeFiles/my_program.dir/src/RouterRecord.cpp.o: /home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/src/RouterRecord.cpp
@@ -142,8 +142,8 @@ CMakeFiles/my_program.dir/src/DataManager.cpp.s: cmake_force
 # Object files for target my_program
 my_program_OBJECTS = \
 "CMakeFiles/my_program.dir/src/main.cpp.o" \
-"CMakeFiles/my_program.dir/src/Utility.cpp.o" \
-"CMakeFiles/my_program.dir/src/Filter.cpp.o" \
+"CMakeFiles/my_program.dir/src/utils/Utility.cpp.o" \
+"CMakeFiles/my_program.dir/src/utils/Filter.cpp.o" \
 "CMakeFiles/my_program.dir/src/RouterRecord.cpp.o" \
 "CMakeFiles/my_program.dir/src/DataManager.cpp.o"
 
@@ -151,11 +151,14 @@ my_program_OBJECTS = \
 my_program_EXTERNAL_OBJECTS =
 
 my_program: CMakeFiles/my_program.dir/src/main.cpp.o
-my_program: CMakeFiles/my_program.dir/src/Utility.cpp.o
-my_program: CMakeFiles/my_program.dir/src/Filter.cpp.o
+my_program: CMakeFiles/my_program.dir/src/utils/Utility.cpp.o
+my_program: CMakeFiles/my_program.dir/src/utils/Filter.cpp.o
 my_program: CMakeFiles/my_program.dir/src/RouterRecord.cpp.o
 my_program: CMakeFiles/my_program.dir/src/DataManager.cpp.o
 my_program: CMakeFiles/my_program.dir/build.make
+my_program: /usr/lib64/libQt5Widgets.so.5.15.15
+my_program: /usr/lib64/libQt5Gui.so.5.15.15
+my_program: /usr/lib64/libQt5Core.so.5.15.15
 my_program: CMakeFiles/my_program.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/jsuja/folder_D/uniza/4semester/algoritmy_a_udajove_struktury/semestralka/aus/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable my_program"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/my_program.dir/link.txt --verbose=$(VERBOSE)

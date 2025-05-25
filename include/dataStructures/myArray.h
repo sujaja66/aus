@@ -1,30 +1,27 @@
 #pragma once
 #include <iostream>
 #include <stdexcept>
+#include <utility>
 
-template <typename T>
+template <typename Value>
 class myArray
 {
-public:
-    // Add these typedefs to be STL-compatible
-    using value_type = T;
-    using reference = T &;
-    using const_reference = const T &;
-    using size_type = size_t;
-    using difference_type = std::ptrdiff_t;
-
 private:
-    T *data;
+    Value *data;
     size_t capacity;
     size_t size_;
 
     void reallocate(size_t newCapacity)
     {
-        T *newData = new T[newCapacity];
+        if (newCapacity == 0)
+        {
+            newCapacity = capacity * 2;
+        }
+        Value *newData = new Value[newCapacity];
 
         for (size_t i = 0; i < size_; i++)
         {
-            newData[i] = data[i];
+            newData[i] = std::move(data[i]);
         }
 
         delete[] data;
@@ -46,11 +43,11 @@ public:
 
         for (size_t i = 0; i < size_; i++)
         {
-            data[i] = T();
+            data[i] = Value();
         }
     }
 
-    myArray(size_t initialSize, const T &value) : data(nullptr), capacity(0), size_(0)
+    myArray(size_t initialSize, const Value &value) : data(nullptr), capacity(0), size_(0)
     {
         reallocate(initialSize);
         size_ = initialSize;
@@ -61,7 +58,7 @@ public:
         }
     }
 
-    myArray(const myArray<T> &other) : data(nullptr), capacity(0), size_(0)
+    myArray(const myArray<Value> &other) : data(nullptr), capacity(0), size_(0)
     {
         reallocate(other.size_);
         size_ = other.size_;
@@ -72,18 +69,22 @@ public:
         }
     }
 
+    myArray(myArray<Value> &&other) noexcept : data(other.data), capacity(other.capacity), size_(other.size_)
+    {
+        other.data = nullptr;
+        other.capacity = 0;
+        other.size_ = 0;
+    }
+
     ~myArray()
     {
         delete[] data;
     }
 
-    myArray<T> &operator=(const myArray<T> &other)
+    myArray<Value> &operator=(const myArray<Value> &other)
     {
         if (this != &other)
         {
-            delete[] data;
-            data = nullptr;
-
             reallocate(other.size_);
             size_ = other.size_;
 
@@ -95,17 +96,34 @@ public:
         return *this;
     }
 
-    T &operator[](size_t index)
+    myArray<Value> &operator=(myArray<Value> &&other) noexcept
+    {
+        if (this != &other)
+        {
+            delete[] data;
+
+            data = other.data;
+            capacity = other.capacity;
+            size_ = other.size_;
+
+            other.data = nullptr;
+            other.capacity = 0;
+            other.size_ = 0;
+        }
+        return *this;
+    }
+
+    Value &operator[](size_t index)
     {
         return data[index];
     }
 
-    const T &operator[](size_t index) const
+    const Value &operator[](size_t index) const
     {
         return data[index];
     }
 
-    T &at(size_t index)
+    Value &at(size_t index)
     {
         if (index >= size_)
         {
@@ -114,7 +132,7 @@ public:
         return data[index];
     }
 
-    const T &at(size_t index) const
+    const Value &at(size_t index) const
     {
         if (index >= size_)
         {
@@ -123,40 +141,40 @@ public:
         return data[index];
     }
 
-    T &front()
+    Value &front()
     {
         if (size_ == 0)
             throw std::out_of_range("Array is empty");
         return data[0];
     }
 
-    const T &front() const
+    const Value &front() const
     {
         if (size_ == 0)
             throw std::out_of_range("Array is empty");
         return data[0];
     }
 
-    T &back()
+    Value &back()
     {
         if (size_ == 0)
             throw std::out_of_range("Array is empty");
         return data[size_ - 1];
     }
 
-    const T &back() const
+    const Value &back() const
     {
         if (size_ == 0)
             throw std::out_of_range("Array is empty");
         return data[size_ - 1];
     }
 
-    T *data_ptr()
+    Value *data_ptr()
     {
         return data;
     }
 
-    const T *data_ptr() const
+    const Value *data_ptr() const
     {
         return data;
     }
@@ -173,7 +191,7 @@ public:
 
     size_t max_size() const
     {
-        return static_cast<size_t>(-1) / sizeof(T);
+        return static_cast<size_t>(-1) / sizeof(Value);
     }
 
     void reserve(size_t newCapacity)
@@ -202,13 +220,23 @@ public:
         size_ = 0;
     }
 
-    void push_back(const T &value)
+    void push_back(const Value &value)
     {
-        if (size_ >= capacity)
+        while (size_ >= capacity)
         {
             reallocate(capacity * 2);
         }
         data[size_] = value;
+        size_++;
+    }
+
+    void push_back(Value &&value)
+    {
+        while (size_ >= capacity)
+        {
+            reallocate(capacity * 2);
+        }
+        data[size_] = std::move(value);
         size_++;
     }
 
@@ -231,14 +259,14 @@ public:
         {
             for (size_t i = size_; i < newSize; i++)
             {
-                data[i] = T();
+                data[i] = Value();
             }
         }
 
         size_ = newSize;
     }
 
-    void resize(size_t newSize, const T &value)
+    void resize(size_t newSize, const Value &value)
     {
         if (newSize > capacity)
         {
@@ -256,7 +284,7 @@ public:
         size_ = newSize;
     }
 
-    void remove(const T &value)
+    void remove(const Value &value)
     {
         for (size_t i = 0; i < size_; i++)
         {
@@ -264,47 +292,64 @@ public:
             {
                 for (size_t j = i; j < size_ - 1; j++)
                 {
-                    data[j] = data[j - 1];
+                    data[j] = std::move(data[j + 1]);
                 }
                 size_--;
                 break;
             }
         }
+    }
 
+    bool contains(const Value &value) const
+    {
+        for (size_t i = 0; i < size_; i++)
+        {
+            if (data[i] == value)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void remove_at(const size_t index)
+    {
+        if (index >= size_)
+        {
+            throw std::out_of_range("Index out of range");
+        }
+
+        for (size_t i = index; i < size_ - 1; i++)
+        {
+            data[i] = std::move(data[i + 1]);
+        }
+        size_--;
     }
 
     class Iterator
     {
-    public:
-        // Iterator traits for STL compatibility
-        using iterator_category = std::forward_iterator_tag;
-        using value_type = T;
-        using difference_type = std::ptrdiff_t;
-        using pointer = T *;
-        using reference = T &;
-
     private:
-        T *ptr;
+        Value *ptr;
 
     public:
-        Iterator(T *p) : ptr(p) {}
+        Iterator(Value *p) : ptr(p) {}
 
-        T &operator*()
+        Value &operator*()
         {
             return *ptr;
         }
 
-        const T &operator*() const
+        const Value &operator*() const
         {
             return *ptr;
         }
 
-        T *operator->()
+        Value *operator->()
         {
             return ptr;
         }
 
-        const T *operator->() const
+        const Value *operator->() const
         {
             return ptr;
         }
@@ -333,7 +378,48 @@ public:
         }
     };
 
-    // Add iterator compatibility methods
+    class ConstIterator
+    {
+    private:
+        const Value *ptr;
+
+    public:
+        ConstIterator(const Value *p) : ptr(p) {}
+
+        const Value &operator*() const
+        {
+            return *ptr;
+        }
+
+        const Value *operator->() const
+        {
+            return ptr;
+        }
+
+        ConstIterator &operator++()
+        {
+            ptr++;
+            return *this;
+        }
+
+        ConstIterator operator++(int)
+        {
+            ConstIterator temp = *this;
+            ++(*this);
+            return temp;
+        }
+
+        bool operator==(const ConstIterator &other) const
+        {
+            return ptr == other.ptr;
+        }
+
+        bool operator!=(const ConstIterator &other) const
+        {
+            return ptr != other.ptr;
+        }
+    };
+
     Iterator begin()
     {
         return Iterator(data);
@@ -344,9 +430,14 @@ public:
         return Iterator(data + size_);
     }
 
-    // Add const_iterator support if needed
-    class const_iterator
+    ConstIterator begin() const
     {
-        // Similar to Iterator but with const access
-    };
+        return ConstIterator(data);
+    }
+
+    ConstIterator end() const
+    {
+        return ConstIterator(data + size_);
+    }
+
 };

@@ -29,6 +29,21 @@ uint32_t RouterRecord::getNextHop()
     return this->nextHop;
 }
 
+const uint32_t RouterRecord::getIpAdd() const
+{
+    return this->ipAdd;
+}
+
+const uint32_t RouterRecord::getPrefix() const
+{
+    return this->prefix;
+}
+
+const uint32_t RouterRecord::getNextHop() const
+{
+    return this->nextHop;
+}
+
 chrono::seconds RouterRecord::getSeconds()
 {
     return this->seconds;
@@ -49,9 +64,12 @@ chrono::seconds RouterRecord::getLifetime()
     return this->hours + this->minutes + this->seconds;
 }
 
+ chrono::seconds RouterRecord::getLifetime() const
+{
+    return this->hours + this->minutes + this->seconds;
+}
+
 string RouterRecord::toString()
 {
     return to_string(this->ipAdd) + "/" + to_string(this->prefix) + " " + to_string(this->nextHop) + " " + to_string(this->seconds.count()) + " " + to_string(this->minutes.count()) + " " + to_string(this->hours.count());
 }
-
-

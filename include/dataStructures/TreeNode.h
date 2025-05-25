@@ -3,72 +3,78 @@
 #include "myArray.h"
 #include "../RouterRecord.h"
 
-template <typename T>
+template <typename Value>
 class TreeNode
 {
 private:
-    using NodePtr = std::shared_ptr<TreeNode<T>>;
+    using NodePtr = std::unique_ptr<TreeNode<Value>>;
     size_t level;
-    TreeNode<T> *parent;
+    TreeNode<Value> *parent;
     myArray<NodePtr> childs;
-    T data;
-    int octet; 
+    Value data;
+    int octet;
 
 public:
-    TreeNode(size_t level = 0, TreeNode<T> *parent = nullptr, const T &data = T(), int octet = -1)
-        : level(level), parent(parent), data(data), octet(octet) {};
+    TreeNode(size_t level = 0, TreeNode<Value> *parent = nullptr, const Value &data = Value(), int octet = -1)
+        : level(level), parent(parent), data(data), octet(octet) {}
+
     ~TreeNode() = default;
 
-    void addChild(const T &data, int octet)
+    void addChild(const Value &data, int octet)
     {
-        childs.push_back(std::make_shared<TreeNode<T>>(level + 1, this, data, octet));
-    };
+        auto newChild = std::make_unique<TreeNode<Value>>(level + 1, this, data, octet);
+        childs.push_back(std::move(newChild));
+    }
 
-    NodePtr findChild(int octet)
+    TreeNode<Value> *findChild(int octet)
     {
         for (auto &child : childs)
         {
-            if (child->getOctet() == octet)
+            if (child->octet == octet)
             {
-                return child;
+                return child.get();
             }
         }
         return nullptr;
-    };
+    }
 
     bool isLeaf() const
     {
         return childs.empty();
-    };
+    }
 
-    T getData() const
+    Value getData() const
     {
         return data;
-    };
+    }
 
     int getOctet() const
     {
         return octet;
-    };
+    }
 
     int getLevel() const
     {
         return level;
-    };
+    }
 
-    TreeNode<T> *getParent() const
+    TreeNode<Value> *getParent() const
     {
         return parent;
-    };
+    }
 
-    myArray<NodePtr> getChilds() const
+    const myArray<NodePtr> &getChilds() const
     {
         return childs;
-    };
+    }
 
+    myArray<NodePtr> &getChilds()
+    {
+        return childs;
+    }
 
-    // todo
-    int childCount(){
-        return this->childs.size();
+    int childCount()
+    {
+        return childs.size();
     }
 };
